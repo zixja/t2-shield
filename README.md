@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.png" alt="T2 Shield — fast, private ad and tracker blocker" width="100%">
+  <img src="docs/images/banner.png" alt="T2 Shield — fast, private ad and tracker blocker" width="100%">
 </p>
 
 <p align="center">
@@ -21,13 +21,13 @@ uses the same code.
 ## Screenshots
 
 <p align="center">
-  <img src=".github/assets/screenshot-before-after.png" alt="A local demo news page before and after enabling T2 Shield: the banner ad and the sponsored box are gone" width="100%">
+  <img src="docs/images/screenshot-before-after.png" alt="A local demo news page before and after enabling T2 Shield: the banner ad and the sponsored box are gone" width="100%">
 </p>
 
 <p align="center">
-  <img src=".github/assets/screenshot-popup.png" alt="T2 Shield popup showing 3 blocked on this page, the Protection switch and the This site switch" width="320">
+  <img src="docs/images/screenshot-popup.png" alt="T2 Shield popup showing 3 blocked on this page, the Protection switch and the This site switch" width="320">
   &nbsp;&nbsp;
-  <img src=".github/assets/screenshot-options.png" alt="T2 Shield settings page with protection toggles and the allowlisted sites manager" width="560">
+  <img src="docs/images/screenshot-options.png" alt="T2 Shield settings page with protection toggles and the allowlisted sites manager" width="560">
 </p>
 
 <p align="center"><sub>Real captures from T2 Shield 1.0.0 running in headless Chrome on a local demo page (no real website shown).

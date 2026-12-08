@@ -1,0 +1,58 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build browser packages
+        run: python3 tools/build.py
+
+      - name: Validate manifests, rulesets, file references and extension code
+        run: python3 tools/validate.py
+
+      - name: Twitch module unit tests (playlist parsing, ad detection, worker hook)
+        run: node tests/twitch-unit.mjs
+
+      - name: Syntax-check test scripts
+        run: |
+          for f in tests/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Check SPDX license headers on original source files
+        run: |
+          status=0
+          for f in src/background/background.js src/lib/common.js src/content/guard.js \
+                   src/content/twitch-main.js src/content/twitch-bridge.js \
+                   src/popup/popup.js src/options/options.js src/ui/theme.css \
+                   src/popup/popup.css src/options/options.css src/content/cosmetic-core.css \
+                   tools/build.py tools/convert_lists.py tools/fetch_lists.py \
+                   tools/make_icons.py tools/validate.py tests/*.mjs; do
+            if ! grep -q "SPDX-License-Identifier: MIT" "$f"; then
+              echo "::error file=$f::missing SPDX-License-Identifier: MIT header"
+              status=1
+            fi
+          done
+          exit $status

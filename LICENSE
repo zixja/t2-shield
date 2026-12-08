@@ -1,0 +1,47 @@
+MIT License
+
+Copyright (c) 2026 Zix | T2 Development
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+--------------------------------------------------------------------------------
+SCOPE OF THIS LICENSE
+--------------------------------------------------------------------------------
+
+The MIT License above covers the original T2 Shield code, user interface, icons,
+build tools and tests written by Zix | T2 Development.
+
+It does NOT cover the bundled filter data that is generated from third-party
+filter lists:
+
+  src/rules/ads.json               (network rules derived from EasyList and
+                                    Peter Lowe's Ad and tracking server list)
+  src/rules/trackers.json          (network rules derived from EasyPrivacy)
+  src/content/cosmetic-easylist.css (element-hiding CSS derived from EasyList)
+
+  (In the packaged extensions these files are rules/ads.json,
+   rules/trackers.json and content/cosmetic-easylist.css.)
+
+These files are derivative works of the EasyList and EasyPrivacy lists by
+The EasyList authors (https://easylist.to/). Those lists are dual licensed
+under the GNU General Public License version 3 of the License, or (at your
+option) any later version, and the Creative Commons
+Attribution-ShareAlike 3.0 Unported license, or (at your option) any later
+version. The derived files remain under those upstream licenses; they are NOT
+licensed under the MIT License.
+
+  - GNU GPL v3: https://www.gnu.org/licenses/gpl-3.0.html
+    (full text in this repository: LICENSES/GPL-3.0.txt)
+  - CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+
+Hostnames from Peter Lowe's Ad and tracking server list
+(https://pgl.yoyo.org/adservers/) are merged into src/rules/ads.json. That list
+states no formal license; its author invites others to "combine this list with
+yours or lists from other sites and put it up on the web".
+
+See THIRD_PARTY_NOTICES.md for full attribution and details.

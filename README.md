@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-9BE32A">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-101010">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.0.0-blue">
   <img alt="Browsers: Chrome, Edge, Brave, Opera, Vivaldi, Firefox" src="https://img.shields.io/badge/browsers-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Opera%20%7C%20Vivaldi%20%7C%20Firefox-lightgrey">
 </p>
 

@@ -1,0 +1,22 @@
+{
+  "name": "t2-shield",
+  "version": "1.1.0",
+  "private": true,
+  "description": "T2 Shield ad blocker - dev tooling. Developed by Zix - T2 Development",
+  "author": "Zix | T2 Development",
+  "scripts": {
+    "lists": "python3 tools/fetch_lists.py && python3 tools/convert_lists.py",
+    "build": "python3 tools/build.py",
+    "validate": "python3 tools/validate.py",
+    "lint:firefox": "web-ext lint --source-dir packages/firefox",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:unit": "node tests/twitch-unit.mjs",
+    "test:twitch": "node tests/twitch-e2e.mjs",
+    "test:twitch:firefox": "node tests/twitch-firefox-e2e.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "selenium-webdriver": "^4.54.0",
+    "web-ext": "^8.0.0"
+  }
+}

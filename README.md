@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-9BE32A">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-101010">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-blue">
   <img alt="Browsers: Chrome, Edge, Brave, Opera, Vivaldi, Firefox" src="https://img.shields.io/badge/browsers-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Opera%20%7C%20Vivaldi%20%7C%20Firefox-lightgrey">
 </p>
 
@@ -15,7 +15,7 @@ It blocks requests to known ad and tracking servers and hides common ad containe
 - **Creator / Developer:** Zix
 - **Development Company:** T2 Development
 
-One Chromium package works in **Chrome, Edge, Brave, Opera and Vivaldi**. A separate Firefox package (Firefox 113+)
+One Chromium package works in **Chrome, Edge, Brave, Opera and Vivaldi**. A separate Firefox package (Firefox 128+)
 uses the same code.
 
 ## Screenshots
@@ -39,20 +39,27 @@ The popup screenshot uses the test setup from <code>tests/e2e.mjs</code>, which 
   about 100,000 ad/tracker domain entries (many domains are merged into one rule with `requestDomains`).
 - **Cosmetic filtering**: about 13,670 generic element-hiding selectors (EasyList generic filters plus a small T2 core set),
   applied as a browser-managed stylesheet at `document_start`. No JavaScript runs per element and no MutationObserver is used.
-- **Popup** in the dark T2 theme: global on/off switch, per-site on/off switch, and the number of requests blocked on the current tab.
-- **Settings page**: master switch, separate switches for the Ads and Trackers rulesets, and an allowlist manager
-  (add, remove, remove all).
+- **Twitch stream ads** (new in 1.1.0): Twitch stitches its ads into the live video stream, so network rules cannot see
+  them. T2 Shield checks the stream's playlists inside Twitch's video worker. When an ad break starts it plays an ad-free
+  copy of the same stream from Twitch (another Twitch player type, sometimes at lower quality), or removes the ad segments
+  so the player waits instead of showing the ad. A small notice says when an ad was blocked. Switch: **Block Twitch ads**
+  (on by default) on the settings page, and in the popup on twitch.tv. See [How the Twitch module works](#how-the-twitch-module-works).
+- **Popup** in the dark T2 theme: global on/off switch, per-site on/off switch, the number of requests blocked on the
+  current tab, and a Twitch ads switch on twitch.tv.
+- **Settings page**: master switch, separate switches for the Ads and Trackers rulesets, **Block Twitch ads**, and an
+  allowlist manager (add, remove, remove all).
 - **Per-site allowlist**: allowlisting `example.com` also covers its subdomains. Entries are validated
   (no wildcards, IP addresses, ports, credentials, non-http(s) schemes or public suffixes; URLs are reduced to the hostname;
   up to 500 sites).
-- **Private by design**: no analytics, no accounts, no remote code and no network requests of its own.
+- **Private by design**: no analytics, no accounts, no remote code. The only requests T2 Shield makes itself go to Twitch, on twitch.tv.
   See [Privacy](#privacy).
 
 ## Privacy
 
 T2 Shield does not collect, store or transmit any personal data.
 
-- It makes **no network requests of its own**. The filter rules are bundled inside the extension and are never downloaded or updated automatically.
+- The filter rules are bundled inside the extension and are never downloaded or updated automatically.
+- The **only network requests T2 Shield makes itself** are on twitch.tv, to Twitch's own servers, to get an ad-free copy of the stream you are watching during an ad break. Your Twitch login token is never read or sent, and nothing goes to T2 Development or anyone else.
 - Your settings (on/off state, ruleset switches, allowlist) are saved only in the browser's local extension storage (`storage.local`).
 - It contains no analytics, telemetry, tracking or remote code.
 
@@ -72,11 +79,11 @@ as "read and change your data on all websites". It only sets or removes one attr
 ## Install
 
 Ready-made packages are attached to the **Releases** page of this repository:
-`t2-shield-chromium-1.0.0.zip` and `t2-shield-firefox-1.0.0.zip`. You can also [build them from source](#build-from-source).
+`t2-shield-chromium-1.1.0.zip` and `t2-shield-firefox-1.1.0.zip`. You can also [build them from source](#build-from-source).
 
 ### Chrome / Edge / Brave / Opera / Vivaldi
 
-1. Download `t2-shield-chromium-1.0.0.zip` and unzip it to a folder you will keep (the browser loads the extension from that folder).
+1. Download `t2-shield-chromium-1.1.0.zip` and unzip it to a folder you will keep (the browser loads the extension from that folder).
 2. Open the extensions page:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
@@ -92,7 +99,7 @@ Opera has its own built-in ad blocker; you can leave it on or turn it off.
 
 ### Firefox
 
-1. Download `t2-shield-firefox-1.0.0.zip`.
+1. Download `t2-shield-firefox-1.1.0.zip`.
 2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**.
 3. Select the zip file (or `manifest.json` inside the unzipped Firefox package).
    Temporary add-ons are removed when Firefox closes.
@@ -100,7 +107,7 @@ Opera has its own built-in ad blocker; you can leave it on or turn it off.
    **T2 Shield** → **Permissions** and allow *Access your data for all websites*. Without it only the cosmetic hiding is
    inactive; network blocking still works.
 
-Requires Firefox 113 or newer. For a permanent install, the Firefox package has to be signed by Mozilla, which means
+Requires Firefox 128 or newer (the Twitch module uses a `world: "MAIN"` content script, available since Firefox 128). For a permanent install, the Firefox package has to be signed by Mozilla, which means
 submitting it at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/). The add-on id is `t2-shield@t2development`.
 
 > **Review note:** Mozilla's add-on linter reports one `COINMINER_USAGE_DETECTED` warning for `rules/trackers.json`.
@@ -122,7 +129,7 @@ Requirements: Python 3.8+ (standard library only) and Node.js 18+ (for `node --c
 The end-to-end tests also need `npm install` and a Chrome or Firefox binary.
 
 ```
-git clone https://github.com/<your-username>/t2-shield.git
+git clone https://github.com/zixja/t2-shield.git
 cd t2-shield
 
 python3 tools/build.py        # builds packages/chromium, packages/firefox and the zips
@@ -135,9 +142,9 @@ python3 tools/validate.py     # manifest / ruleset / file-reference checks, node
 | --- | --- |
 | `packages/chromium/` | Unpacked extension for Chrome, Edge, Brave, Opera, Vivaldi (load unpacked) |
 | `packages/firefox/` | Unpacked extension for Firefox |
-| `packages/t2-shield-chromium-1.0.0.zip` | Chromium package for stores / releases |
-| `packages/t2-shield-firefox-1.0.0.zip` | Firefox package for stores / releases |
-| `packages/t2-shield-source-1.0.0.zip` | Source archive (without downloaded lists) |
+| `packages/t2-shield-chromium-1.1.0.zip` | Chromium package for stores / releases |
+| `packages/t2-shield-firefox-1.1.0.zip` | Firefox package for stores / releases |
+| `packages/t2-shield-source-1.1.0.zip` | Source archive (without downloaded lists) |
 
 The generated rules (`src/rules/*.json`) and cosmetic stylesheets (`src/content/cosmetic-*.css`) are committed,
 so a fresh clone builds working packages without downloading any filter lists.
@@ -150,6 +157,9 @@ node tests/e2e.mjs                                                              
 FIREFOX_BIN=/path/to/firefox GECKODRIVER_PATH=/path/to/geckodriver MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 node tests/firefox-e2e.mjs
 npx web-ext lint --source-dir packages/firefox                                           # Mozilla add-on linter
 node tests/perf.mjs                                                                      # indicative cosmetic-CSS page-load cost
+node tests/twitch-unit.mjs                                                               # Twitch module: playlist parsing, ad detection, worker hook (no browser)
+node tests/twitch-e2e.mjs                                                                # Twitch module in real Chrome against a local Twitch stand-in
+FIREFOX_BIN=/path/to/firefox MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 node tests/twitch-firefox-e2e.mjs   # same in Firefox
 ```
 
 ## Updating the filter lists
@@ -194,7 +204,7 @@ t2-shield/
 ├── manifests/                  common.json + chromium.json / firefox.json manifest fragments
 ├── tools/                      List downloader/converter, icon generator, build, validate
 │   └── data/core-selectors.txt    Source list for cosmetic-core.css
-├── tests/                      End-to-end tests (Chrome, Firefox) and a performance check
+├── tests/                      End-to-end tests (Chrome, Firefox), Twitch module tests + sample playlists, performance check
 ├── .github/                    Issue/PR templates, CI workflow, README images
 ├── LICENSES/GPL-3.0.txt        GPL-3.0 text (upstream license of the EasyList-derived data)
 ├── LICENSE                     MIT License + scope note for the filter data
@@ -202,12 +212,38 @@ t2-shield/
 └── *.md                        Changelog, contributing, security, privacy, code of conduct
 ```
 
+## How the Twitch module works
+
+`src/content/twitch-main.js` runs in the twitch.tv page ("MAIN" world) at `document_start`, in twitch.tv frames only.
+
+1. It wraps `window.Worker`. When Twitch starts its video worker, T2 Shield's own worker code, bundled in the same file
+   and never downloaded, is loaded in front of Twitch's worker script. Other workers are left alone.
+2. Inside the worker it wraps `fetch`. Master playlists from `usher.ttvnw.net` tell it which qualities the stream has.
+   Media playlists from `*.ttvnw.net` are checked for stitched-ad markers: `Amazon|…` segment titles, `EXT-X-DATERANGE`
+   tags with `CLASS="twitch-stitched-ad"` or `stitched-ad-…` ids, and `X-TV-TWITCH-AD-*` attributes.
+3. During an ad it asks Twitch's GQL `PlaybackAccessToken` query for another player type (embed, site/android, autoplay,
+   popout, picture-by-picture, site/ios; at most 3 tries per refresh, with cooldowns), using the page's own client id.
+   If that copy is ad-free, the player gets it (same quality, or the closest lower one). If not, the ad segments are
+   removed while keeping `MEDIA-SEQUENCE`, `DISCONTINUITY-SEQUENCE` and `EXT-X-MAP` correct, so the player waits instead
+   of showing the ad. It switches back to the normal stream after two clean refreshes in a row.
+4. Any error falls back to Twitch's original behaviour, so a failed hook never stops the player.
+
+`src/content/twitch-bridge.js` (isolated world) publishes the switch as `data-t2-twitch="on|off"` on `<html>`. It is off
+when protection is off, twitch.tv is allowlisted, or **Block Twitch ads** is off. 1.1.0 adds no new permissions: the
+Twitch scripts match `https://*.twitch.tv/*`, which is already covered by the existing site access.
+
 ## Limitations
 
 Please read before relying on T2 Shield:
 
-- **YouTube, Twitch and other in-video ads are not reliably blocked.** Those ads are served from the same domains as the
-  video and are stitched into the stream. Manifest V3 network rules cannot rewrite page scripts or responses.
+- **Twitch ad blocking is best effort.** Twitch changes its player and ad system often, and every Twitch ad blocker breaks
+  from time to time, so this module may need updates. During an ad break you may still see a short purple or loading
+  screen, a few seconds at lower quality, or a small jump when the stream switches back. Twitch VODs and clips are not
+  handled. Tested on 2026-12-08: the hook intercepted the real Twitch player's playlists in Chrome, and with a real Twitch
+  ad playlist injected into a test copy the player showed the ad-free copy with no ad segment loaded. A natural ad break
+  in the browser did not happen during testing, so that exact case is not verified.
+- **YouTube and other in-video ads are not reliably blocked.** Those ads are served from the same domains as the
+  video. Manifest V3 network rules cannot rewrite page scripts or responses.
 - **Pop-up windows are not blocked.** Pop-up filters (`$popup`) cannot be expressed as declarativeNetRequest rules and were dropped.
 - It blocks less than a full uBlock Origin or AdGuard setup. Also dropped by the converter: regex filters, `$redirect`,
   `$removeparam`, `$csp`, scriptlets, and site-specific or extended cosmetic filters (`example.com##...`, `:has()`, `:-abp-*`).

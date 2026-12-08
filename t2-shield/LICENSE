@@ -1,0 +1,9 @@
+Copyright (c) 2026 Zix, T2 Development. All rights reserved.
+
+The source code and assets of T2 Shield authored by Zix / T2 Development may not be copied, modified or
+redistributed without written permission from the copyright holder, EXCEPT that:
+
+  * the filter data derived from EasyList / EasyPrivacy (src/rules/*.json, src/content/cosmetic-easylist.css)
+    remains available under CC BY-SA 3.0 or GPLv3 as described in THIRD_PARTY_NOTICES.md.
+
+(The owner may replace this file with an open-source licence of their choice.)

@@ -1,0 +1,4 @@
+body { width: 320px; }
+.popup { padding: 14px; display: grid; gap: 12px; }
+.hero { text-align: center; padding: 16px 14px; background: linear-gradient(180deg, #1b2410, var(--surface)); }
+.count { font-size: 44px; font-weight: 800; line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
